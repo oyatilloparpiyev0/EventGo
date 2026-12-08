@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventGo — Zamonaviy Tadbirlar va Chiptalar Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" id="logoBtn" aria-label="EventGo bosh sahifa">
+        <span class="brand-mark">EG</span>
+        <span class="brand-text">Event<strong>Go</strong></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Asosiy menyu">
+        <button type="button" class="nav-link active" data-nav="explore">Afisha</button>
+        <button type="button" class="nav-link" data-nav="categories">Kategoriyalar</button>
+        <button type="button" class="nav-link" data-nav="qr-demo">QR Demo</button>
+        <button type="button" class="nav-link" data-nav="cabinet">Kabinet</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Mavzuni almashtirish" aria-label="Dark va Light rejim">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <button type="button" class="pill-btn ghost-btn" id="qrQuickBtn">
+          <span>QR Skaner</span>
+        </button>
+
+        <button type="button" class="pill-btn ghost-btn" id="cartOpenBtn">
+          <span>Savatcha</span>
+          <span class="badge-count" id="cartBadge">0</span>
+        </button>
+
+        <button type="button" class="pill-btn primary-btn" id="authOrCabinetBtn">
+          <span id="authBtnLabel">Kirish</span>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO & SEARCH SECTION -->
+  <section class="hero-section">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>120+ jonli tadbir • Tezkor elektron chipta & QR</span>
+        </div>
+
+        <h1 class="hero-title">
+          Unutilmas lahzalar va <span>jonli tadbirlar</span> dunyosi
+        </h1>
+
+        <p class="hero-subtitle">
+          Konsertlar, sport musobaqalari, seminarlar, ko'rgazmalar, festivallar va teatr tomoshalariga bir necha soniyada rasmiy elektron chipta xarid qiling.
+        </p>
+
+        <div class="search-filter-card" id="searchSection">
+          <div class="filter-row">
+            <div class="input-group search-group">
+              <label for="searchInput">Tadbir yoki manzil qidirish</label>
+              <input type="text" id="searchInput" placeholder="Masalan: Jazz, Arena, AI Summit, Opera..." autocomplete="off" />
+            </div>
+
+            <div class="input-group">
+              <label for="dateFilterInput">Sana bo'yicha filter</label>
+              <input type="date" id="dateFilterInput" />
+            </div>
+
+            <div class="input-group">
+              <label for="sortSelect">Saralash</label>
+              <select id="sortSelect">
+                <option value="featured">Tavsiya etilgan</option>
+                <option value="date-asc">Sana: yaqinidan</option>
+                <option value="price-asc">Narx: arzonidan</option>
+                <option value="price-desc">Narx: qimmatidan</option>
+              </select>
+            </div>
+
+            <button type="button" class="pill-btn ghost-btn reset-filter-btn" id="resetFiltersBtn">
+              Tozalash
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong id="totalEventsStat">120</strong>
+            <span>Faol tadbir</span>
+          </div>
+          <div class="stat-item">
+            <strong>6</strong>
+            <span>Asosiy yo'nalish</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>QR autentifikatsiya</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase" id="featuredSpotlight">
+        <!-- JS orqali tanlangan maxsus tadbir kartasi -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES BAR -->
+  <section class="categories-section" id="categoriesSection">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">YO'NALISHLAR</span>
+          <h2>Tadbir kategoriyalari</h2>
+        </div>
+        <div class="result-summary" id="resultCountText">Yuklanmoqda...</div>
+      </div>
+
+      <div class="category-pills" id="categoryPills" role="tablist" aria-label="Tadbir kategoriyalari">
+        <!-- JS orqali 7 ta tugma: Barchasi + 6 kategoriya -->
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS CATALOG -->
+  <main class="events-section" id="eventsSection">
+    <div class="container">
+      <div class="events-grid" id="eventsGrid">
+        <!-- JS orqali tadbir kartalari -->
+      </div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🎟️</div>
+        <h3>Mos tadbirlar topilmadi</h3>
+        <p>Qidiruv so'zi, sana yoki kategoriya filtrini o'zgartirib ko'ring.</p>
+        <button type="button" class="pill-btn primary-btn" id="emptyResetBtn">Barcha filtrlarni tiklash</button>
+      </div>
+
+      <div class="pagination-bar" id="paginationBar">
+        <!-- JS orqali sahifalash tugmalari -->
+      </div>
+    </div>
+  </main>
+
+  <!-- QR TICKET VALIDATOR DEMO SECTION -->
+  <section class="qr-demo-section" id="qrDemoSection">
+    <div class="container qr-demo-grid">
+      <div class="qr-demo-info">
+        <span class="eyebrow">QR-KODLI CHIPTA DEMO TIZIMI</span>
+        <h2>Kirish nazorati va elektron chiptani tekshirish</h2>
+        <p>
+          Xarid qilingan yoki namuna elektron chipta kodini kiriting yoki tezkor namuna tugmalarini bosing — tizim QR-kod ma'lumotlarini real vaqtda tekshirib, chiptaning haqiqiyligi va holatini ko'rsatadi.
+        </p>
+
+        <div class="qr-sample-chips" id="qrSampleChips">
+          <!-- JS orqali namuna chipta kodlari -->
+        </div>
+
+        <form class="qr-verify-form" id="qrVerifyForm">
+          <input type="text" id="qrCodeInput" placeholder="Chipta kodini kiriting (masalan: EG-2026-8841)" required />
+          <button type="submit" class="pill-btn primary-btn">Tekshirish</button>
+        </form>
+      </div>
+
+      <div class="qr-scanner-card" id="qrScannerResult">
+        <!-- JS orqali QR tekshiruv natijasi va vizual QR matritsa -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL CABINET & ORDER HISTORY SECTION -->
+  <section class="cabinet-section" id="cabinetSection">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">SHAXSIY KABINET</span>
+          <h2>Profil, elektron chiptalar va buyurtmalar tarixi</h2>
+        </div>
+        <div class="cabinet-actions">
+          <button type="button" class="pill-btn ghost-btn hidden" id="logoutBtn">Chiqish</button>
+          <button type="button" class="pill-btn primary-btn" id="openAuthModalBtn">Kirish / Ro'yxatdan o'tish</button>
+        </div>
+      </div>
+
+      <div class="cabinet-panel" id="cabinetPanel">
+        <!-- JS orqali foydalanuvchi profili, chiptalari va buyurtmalar tarixi -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">EG</span>
+        <div>
+          <strong>EventGo</strong>
+          <p>O'zbekiston bo'ylab madaniy, sport va biznes tadbirlar chipta platformasi.</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 EventGo. Barcha huquqlar himoyalangan.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EVENT DETAILS & TICKET TIERS MODAL -->
+  <div class="modal-backdrop hidden" id="eventModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" id="closeEventModalBtn" aria-label="Yopish">✕</button>
+      <div id="eventModalBody">
+        <!-- JS orqali tadbir tafsilotlari va chipta turlari -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CART & CHECKOUT DRAWER/MODAL -->
+  <div class="modal-backdrop hidden" id="cartModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal-card modal-md">
+      <button type="button" class="modal-close" id="closeCartModalBtn" aria-label="Yopish">✕</button>
+      <h2 id="cartModalTitle">Savatcha va Buyurtma berish</h2>
+      <div id="cartModalBody">
+        <!-- JS orqali savatcha elementlari va buyurtma formasi -->
+      </div>
+    </div>
+  </div>
+
+  <!-- E-TICKET VIEW MODAL -->
+  <div class="modal-backdrop hidden" id="ticketModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+    <div class="modal-card modal-md">
+      <button type="button" class="modal-close" id="closeTicketModalBtn" aria-label="Yopish">✕</button>
+      <h2 id="ticketModalTitle">Elektron Chipta (E-Ticket)</h2>
+      <div id="ticketModalBody">
+        <!-- JS orqali elektron chipta ko'rinishi -->
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH (LOGIN / REGISTER) MODAL -->
+  <div class="modal-backdrop hidden" id="authModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" id="closeAuthModalBtn" aria-label="Yopish">✕</button>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Kirish</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Ro'yxatdan o'tish</button>
+      </div>
+      <h2 id="authModalTitle">EventGo akkauntga kirish</h2>
+      <div id="authModalBody">
+        <!-- JS orqali Login yoki Register formasi -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
